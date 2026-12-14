@@ -24,6 +24,7 @@
     <script>document.documentElement.classList.add("js")</script>
     <link rel="preload" href="assets/hero/turn/00.webp" as="image">
     <script src="cennik.js" defer></script>
+    <script src="porady.js" defer></script>
     <script src="app.js" defer></script>
     <script src="phone.js" defer></script>
     <!-- TODO przed publikacją: potwierdź adres, godziny i NIP (patrz seo-lokalne.md). -->
@@ -405,21 +406,33 @@
       <section class="section pricing" id="cennik" aria-labelledby="pricing-title">
         <div class="section-head">
           <h2 id="pricing-title">Cennik naprawy iPhone w Rybniku</h2>
-          <p>Cennik 2026/2027. Wybierz model, zaznacz naprawy i wyślij nam gotową wycenę na WhatsApp. Znasz cenę, zanim przyjedziemy.</p>
+          <p>Cennik 2026/2027. Wskaż model i to, co nie działa. Cenę poznasz od razu, zanim do nas zadzwonisz.</p>
         </div>
-        <div class="pricing-layout">
-          <div class="pricing-picker">
+
+        <div class="flow-step flow-model" data-step-model>
+          <h3 class="flow-title"><span>1</span> Twój model</h3>
+          <div class="chosen" data-chosen hidden>
+            <strong data-chosen-name></strong>
+            <button type="button" data-model-change>Zmień model</button>
+          </div>
+          <div class="flow-picker">
             <div class="picker" data-picker="cennik"></div>
             <p class="picker-help">Nie wiesz, jaki to model? <a href="sprawdz-model-iphone.html">Sprawdź w 30 sekund</a>.</p>
           </div>
-          <div class="pricing-results">
-            <div class="chips filters" role="group" aria-label="Rodzaj naprawy" data-filters></div>
-            <div data-price-body aria-live="polite">
-              <p>Cennik wymaga włączonej obsługi JavaScript. Po cenę zadzwoń: <a href="tel:+48570222345">570 222 345</a>.</p>
-            </div>
-            <p class="fineprint">Ceny w złotych za naprawę z częścią. Dojazd jest darmowy na terenie Rybnika +30 km, dalszy ustalamy telefonicznie. Ostateczny zakres i cenę potwierdzamy przed rozpoczęciem naprawy.</p>
-          </div>
         </div>
+
+        <div class="flow-step flow-parts">
+          <h3 class="flow-title"><span>2</span> Co nie działa?</h3>
+          <div class="tiles" role="tablist" aria-label="Rodzaj naprawy" data-tiles></div>
+        </div>
+
+        <div class="flow-work">
+          <div class="detail" data-price-body aria-live="polite">
+            <p>Cennik wymaga włączonej obsługi JavaScript. Po cenę zadzwoń: <a href="tel:+48570222345">570 222 345</a>.</p>
+          </div>
+          <aside class="quote" aria-labelledby="quote-title" data-quote></aside>
+        </div>
+        <p class="fineprint">Ceny w złotych za naprawę z częścią. Dojazd jest darmowy na terenie Rybnika +30 km, dalszy ustalamy telefonicznie. Ostateczny zakres i cenę potwierdzamy przed rozpoczęciem naprawy.</p>
       </section>
 
       <section class="section story" aria-labelledby="story-title">
@@ -451,32 +464,32 @@
           <li>
             <div><h3>Wymiana ekranu i szybki</h3><p>Pęknięty ekran, pasy, plamy albo martwy dotyk. Po montażu sprawdzamy dotyk, jasność i czujniki.</p></div>
             <p class="service-price" data-from="screen"></p>
-            <p class="service-links"><button type="button" data-part="screen">Zobacz ceny</button> <a href="jak-sprawdzic-ekran-iphone.html">Jak sprawdzić ekran</a></p>
+            <p class="service-links"><button type="button" data-goto="screen">Zobacz ceny</button> <a href="jak-sprawdzic-ekran-iphone.html">Jak sprawdzić ekran</a></p>
           </li>
           <li>
             <div><h3>Wymiana baterii iPhone</h3><p>Telefon szybko się rozładowuje, wyłącza pod obciążeniem albo pokazuje niską kondycję baterii.</p></div>
             <p class="service-price" data-from="battery"></p>
-            <p class="service-links"><button type="button" data-part="battery">Zobacz ceny</button> <a href="jak-sprawdzic-baterie-iphone.html">Jak sprawdzić baterię</a></p>
+            <p class="service-links"><button type="button" data-goto="battery">Zobacz ceny</button> <a href="jak-sprawdzic-baterie-iphone.html">Jak sprawdzić baterię</a></p>
           </li>
           <li>
             <div><h3>Naprawa ładowania</h3><p>Czyścimy i diagnozujemy złącze, sprawdzamy kabel, taśmę ładowania oraz objawy związane z wolnym lub przerywanym ładowaniem.</p></div>
             <p class="service-price" data-from="charging"></p>
-            <p class="service-links"><button type="button" data-part="charging">Zobacz ceny</button> <a href="iphone-nie-laduje.html">iPhone nie ładuje</a></p>
+            <p class="service-links"><button type="button" data-goto="charging">Zobacz ceny</button> <a href="iphone-nie-laduje.html">iPhone nie ładuje</a></p>
           </li>
           <li>
             <div><h3>Aparat, głośnik i mikrofon</h3><p>Rozmówcy Cię nie słyszą, zdjęcia są rozmazane albo głośnik charczy. Często wystarczy regeneracja.</p></div>
             <p class="service-price" data-from="camera"></p>
-            <p class="service-links"><button type="button" data-part="camera">Zobacz ceny</button> <a href="jak-sprawdzic-aparat-iphone.html">Jak sprawdzić aparat</a></p>
+            <p class="service-links"><button type="button" data-goto="camera">Zobacz ceny</button> <a href="jak-sprawdzic-aparat-iphone.html">Jak sprawdzić aparat</a></p>
           </li>
           <li>
             <div><h3>Diagnostyka po zalaniu</h3><p>Otwieramy telefon, oceniamy ślady cieczy i informujemy, co trzeba naprawiać. Nie obiecujemy cudów, tylko rzetelną ocenę stanu urządzenia.</p></div>
             <p class="service-price" data-from="board"></p>
-            <p class="service-links"><button type="button" data-part="board">Zobacz ceny</button> <a href="zalany-iphone-co-robic.html">Zalany iPhone: co robić</a></p>
+            <p class="service-links"><button type="button" data-goto="board">Zobacz ceny</button> <a href="zalany-iphone-co-robic.html">Zalany iPhone: co robić</a></p>
           </li>
           <li>
             <div><h3>Usterki po upadku</h3><p>Sprawdzamy ekran, ramkę, aparat, ładowanie i anteny, także wtedy, gdy telefon wygląda dobrze.</p></div>
             <p class="service-price" data-from="back"></p>
-            <p class="service-links"><button type="button" data-part="back">Zobacz ceny</button> <a href="problemy-z-iphone.html">Typowe problemy</a></p>
+            <p class="service-links"><button type="button" data-goto="back">Zobacz ceny</button> <a href="problemy-z-iphone.html">Typowe problemy</a></p>
           </li>
           
         </ul>

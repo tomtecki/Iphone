@@ -1,6 +1,6 @@
-// Logika strony głównej: wybór modelu, panel części, porady "zrób to sam",
-// cennik i wycena na WhatsApp. Ceny bierze wyłącznie z cennik.js.
-// Animację 3D obsługuje phone3d.js (komunikacja przez zdarzenia "mi:*").
+// Logika strony głównej: wybór modelu, panel części, cennik i wycena na
+// WhatsApp. Ceny: cennik.js. Porady „sprawdź sam”: porady.js.
+// Animację hero obsługuje phone.js (komunikacja przez zdarzenia "mi:*").
 (() => {
   "use strict";
 
@@ -22,115 +22,61 @@
   const PARTS = [
     {
       id: "screen",
+      porady: ["screen"], exclusive: true,
       name: "Ekran",
       title: "Wyświetlacz i szyba",
       intro: "Pęknięcie, pasy, plamy albo dotyk, który nie słucha.",
-      keys: ["wyswietlaczZamiennik", "wyswietlaczOled", "wyswietlaczOryginalny", "szybaWyswietlacza"],
-      diy: {
-        steps: [
-          "Sprawdź, czy pękło tylko naklejone szkło ochronne. Jeśli tak, odklej je i obejrzyj ekran pod spodem.",
-          "Dotyk sam klika? Zdejmij szkło i etui, przetrzyj ekran suchą ściereczką z mikrofibry.",
-          "Zrób twardy reset (instrukcja poniżej).",
-          "Pęknięty ekran zaklej przezroczystą taśmą, żeby nie kaleczył palców i nie łapał wilgoci."
-        ],
-        reset: true,
-        call: "Obraz jest zielony lub biały po resecie, widać pasy albo dotyk nadal wariuje."
-      }
+      keys: ["wyswietlaczZamiennik", "wyswietlaczOled", "wyswietlaczOryginalny", "szybaWyswietlacza"]
     },
     {
       id: "battery",
+      porady: ["battery"], exclusive: true,
       name: "Bateria",
       title: "Bateria",
       intro: "Krótko trzyma, telefon się wyłącza albo sam grzeje.",
-      keys: ["bateriaZamiennik", "bateriaProgramowalna", "bateriaOryginalna"],
-      diy: {
-        steps: [
-          "Wejdź w Ustawienia, potem Bateria i Kondycja baterii. Poniżej 80% maksymalnej pojemności czas na wymianę.",
-          "W tym samym miejscu zobaczysz, które aplikacje zużywają najwięcej energii.",
-          "Wyłącz Odświeżanie w tle (Ustawienia, Ogólne) i zmniejsz jasność albo włącz Tryb niskiego zużycia energii.",
-          "Telefon gorący? Odłącz ładowarkę, zdejmij etui i odłóż w cień. Nigdy do lodówki."
-        ],
-        call: "Ekran odstaje od obudowy. To może być spuchnięta bateria: wyłącz telefon, nie ładuj go i nie dociskaj."
-      }
+      keys: ["bateriaZamiennik", "bateriaProgramowalna", "bateriaOryginalna"]
     },
     {
       id: "back",
+      porady: ["back"],
       name: "Tylna klapka",
       title: "Szkło tylne (klapka)",
       intro: "Wymieniamy samo szkło, razem z ramką wyspy aparatów. Boki telefonu zostają.",
-      keys: ["szybaTylna"],
-      diy: {
-        steps: [
-          "Zaklej pęknięcie taśmą i załóż etui.",
-          "Trzymaj telefon z dala od wody i kurzu.",
-          "Obejrzyj uszkodzenie: rysa w formie pajączka może chwilę poczekać, dziury i ubytki już nie."
-        ],
-        call: "Brakuje choć kawałka szkła. Wilgoć i kurz mogą uszkodzić aparaty, a nawet płytę główną."
-      }
+      keys: ["szybaTylna"]
     },
     {
       id: "camera",
+      porady: ["camera"],
       name: "Aparat",
       title: "Aparaty i szkło obiektywu",
       intro: "Zdjęcia nieostre, obraz drży, czarny ekran w aparacie albo pęknięte oczko.",
-      keys: ["kameraTylna", "szkloAparatu", "kameraPrzednia"],
-      diy: {
-        steps: [
-          "Przetrzyj obiektywy suchą mikrofibrą i zdejmij etui.",
-          "Zamknij aplikację Aparat i uruchom telefon ponownie.",
-          "Porównaj aparat przedni i tylny oraz sprawdź latarkę. Przy zepsutym aparacie tylnym latarka zwykle też nie działa."
-        ],
-        call: "Obraz drży lub nie łapie ostrości, albo w szkle obiektywu jest ubytek."
-      }
+      keys: ["kameraTylna", "szkloAparatu", "kameraPrzednia"]
     },
     {
       id: "charging",
+      porady: ["charging"],
       name: "Ładowanie",
       title: "Gniazdo ładowania i mikrofon",
       intro: "Czyścimy i diagnozujemy złącze, sprawdzamy kabel, taśmę ładowania oraz objawy związane z wolnym lub przerywanym ładowaniem.",
       keys: ["gniazdoLadowania"],
-      tip: "Jeśli telefon ładuje po dociśnięciu kabla, często wystarczy regeneracja za około połowę ceny wymiany.",
-      diy: {
-        steps: [
-          "Spróbuj innego kabla i innej ładowarki.",
-          "Przy komunikacie o płynie odłącz kabel, delikatnie postukaj telefonem gniazdem w dół o dłoń i odczekaj co najmniej 30 minut, najlepiej kilka godzin.",
-          "Niczego nie wkładaj do gniazda, nie używaj suszarki ani sprężonego powietrza. Czyszczenie zostaw serwisowi."
-        ],
-        call: "Inny kabel i ładowarka nic nie zmieniają albo telefon nie widzi akcesoriów."
-      }
+      tip: "Jeśli telefon ładuje po dociśnięciu kabla, często wystarczy regeneracja za około połowę ceny wymiany."
     },
     {
       id: "speaker",
+      porady: ["speaker"],
       name: "Głośniki",
       title: "Głośniki",
       intro: "Cicho, trzeszczy albo cisza w słuchawce.",
       keys: ["regeneracjaGlosnikow", "glosnikGorny", "glosnikDolny"],
-      tip: "Gdy głośnik gra cicho, brzęczy lub trzeszczy, zwykle wystarczy regeneracja i nowa siatka.",
-      diy: {
-        steps: [
-          "Ustal, kto kogo nie słyszy. Ty źle słyszysz: głośnik. Ciebie źle słychać: mikrofon.",
-          "Sprawdź przełącznik wyciszenia i głośność, wyłącz Bluetooth.",
-          "Nagraj coś w Dyktafonie i odtwórz. Potem zadzwoń na trybie głośnomówiącym.",
-          "Siatkę głośnika oczyść miękką, suchą szczoteczką. Niczego nie wkładaj do środka."
-        ],
-        call: "Głośnik nie wydaje żadnego dźwięku."
-      }
+      tip: "Gdy głośnik gra cicho, brzęczy lub trzeszczy, zwykle wystarczy regeneracja i nowa siatka."
     },
     {
       id: "board",
+      porady: ["water", "network"],
       name: "Płyta główna",
       title: "Płyta główna, zalanie, sieć",
       intro: "Po zalaniu otwieramy telefon, oceniamy ślady cieczy i informujemy, co trzeba naprawiać. Nie obiecujemy cudów, tylko rzetelną ocenę.",
-      keys: [],
-      diy: {
-        steps: [
-          "Po zalaniu wyłącz telefon i nie podłączaj ładowarki. Ryż nie pomaga.",
-          "Brak zasięgu: wpisz *#06#. Jeśli nie pojawia się numer IMEI, prawdopodobnie uszkodzony jest modem telefonu.",
-          "Możesz też wyzerować ustawienia sieci: Ustawienia, Ogólne, Przenieś lub wyzeruj iPhone'a. Zapamiętane hasła Wi-Fi znikną.",
-          "Przełóż kartę SIM i sprawdź u operatora (Orange, Plus, Play, T-Mobile), czy telefon nie jest zablokowany za zaległe raty."
-        ],
-        call: "Telefon nie reaguje, restartuje się w kółko albo był w wodzie. Liczy się czas."
-      }
+      keys: []
     }
   ];
 
@@ -224,7 +170,9 @@
     model: null,
     part: null,
     tab: "price",
-    filter: "all",
+    group: "screen", // część wybrana w cenniku
+    advice: { panel: null, pricing: null },
+    checked: new Set(), // odhaczone kroki „sprawdź sam”
     basket: new Set()
   };
 
@@ -377,31 +325,45 @@
     return `${part.tip ? `<p class="advice">${part.tip}</p>` : ""}<ul class="price-rows">${rows}</ul>`;
   }
 
-  function resetSteps(item) {
-    const n = item ? series(item) : null;
-    const modern = "Naciśnij i puść głośniej, potem ciszej, a następnie trzymaj przycisk boczny, aż zobaczysz logo Apple.";
-    if (!item) return { label: "iPhone 8 i nowszy", text: modern };
-    if (/SE \(2016\)|5s|iPhone 6/.test(item.model)) {
-      return { label: item.model, text: "Przytrzymaj jednocześnie przycisk Home i przycisk zasilania, aż zobaczysz logo Apple." };
-    }
-    if (n === 7) return { label: item.model, text: "Przytrzymaj jednocześnie przycisk boczny i ciszej, aż zobaczysz logo Apple." };
-    return { label: item.model, text: modern };
+  function resetInfo(item) {
+    if (!item) return { label: "iPhone 8 i nowszy", text: RESTART.nowe };
+    if (/SE \(2016\)|5s|iPhone 6/.test(item.model)) return { label: item.model, text: RESTART.starsze };
+    if (series(item) === 7) return { label: item.model, text: RESTART.siodemka };
+    return { label: item.model, text: RESTART.nowe };
   }
 
-  function diyView(part) {
-    const reset = resetSteps(current());
+  // Ten sam widok porad w panelu przy telefonie i w cenniku.
+  function adviceView(part, place) {
+    const key = part.porady.includes(state.advice[place]) ? state.advice[place] : part.porady[0];
+    const porada = PORADY[key];
+    const reset = resetInfo(current());
+    const switcher =
+      part.porady.length > 1
+        ? `<div class="chips advice-switch" role="group" aria-label="Rodzaj problemu">${part.porady
+            .map((k) => `<button type="button" class="chip" data-advice="${k}" data-place="${place}" aria-pressed="${k === key}">${PORADY[k].nazwa}</button>`)
+            .join("")}</div>`
+        : "";
+    const steps = porada.kroki
+      .map((step, i) => {
+        const id = `${key}-${i}`;
+        return `<li><label><input type="checkbox" data-check="${id}"${state.checked.has(id) ? " checked" : ""}><span>${step}</span></label></li>`;
+      })
+      .join("");
     return `
-      <ol class="diy-steps">${part.diy.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
-      <details class="reset"${part.diy.reset ? " open" : ""}>
-        <summary>Jak zrobić twardy reset (${escapeHtml(reset.label)})</summary>
+      ${switcher}
+      <ol class="check-steps">${steps}</ol>
+      <details class="reset"${key === "screen" ? " open" : ""}>
+        <summary>Jak zrobić twardy restart (${escapeHtml(reset.label)})</summary>
         <p>${reset.text} Dane zostają na telefonie.</p>
       </details>
-      <div class="call-when">
-        <h3>Kiedy przestać i zadzwonić</h3>
-        <p>${part.diy.call}</p>
-        <a class="btn btn-primary" href="tel:+${PHONE}" data-track="phone_diy">Zadzwoń: 570 222 345</a>
+      <h5>Co oznacza wynik</h5>
+      <dl class="outcomes">${porada.wyniki.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+      <div class="advice-limits">
+        <div class="dont-box"><h5>Czego nie robić</h5><ul>${porada.nieRob.map((d) => `<li>${d}</li>`).join("")}</ul></div>
+        <div class="call-when"><h5>Kiedy zadzwonić</h5><p>${porada.zadzwon}</p>
+          <a class="btn btn-primary" href="tel:+${PHONE}" data-track="phone_diy">Zadzwoń: 570 222 345</a></div>
       </div>
-      <p class="fineprint">Te kroki wykonujesz na własną odpowiedzialność. Nie otwieraj telefonu samodzielnie: przebita bateria może się zapalić.</p>`;
+      <p class="fineprint"><a href="${porada.poradnik}">Pełny poradnik</a>. Kroki wykonujesz na własną odpowiedzialność; nie otwieraj telefonu.</p>`;
   }
 
   // ------------------------------------------------------------- panel części
@@ -429,7 +391,7 @@
     if (item) $("strong", panelModel).textContent = item.model;
 
     if (state.tab === "diy") {
-      panelBody.innerHTML = diyView(part);
+      panelBody.innerHTML = adviceView(part, "panel");
     } else if (part.id === "board") {
       panelBody.innerHTML = priceList(item, part);
     } else if (item && !pickerOpen) {
@@ -479,45 +441,139 @@
     if (!part.keys.length) return "diagnoza gratis";
     const items = item ? [item] : CENNIK;
     const amounts = items.flatMap((m) => part.keys.map((key) => priceOf(m, key))).filter(Boolean).map((p) => p.amount);
-    return amounts.length ? `od ${zl(Math.min(...amounts))}` : "";
+    return amounts.length ? `od ${zl(Math.min(...amounts))}` : "zadzwoń";
   }
 
   // ----------------------------------------------------------------- cennik
 
-  const FILTERS = [
-    { id: "all", name: "Wszystkie naprawy" },
-    ...PARTS.filter((p) => p.keys.length).map((p) => ({ id: p.id, name: p.name }))
-  ];
-
-  const filterBar = $("[data-filters]");
+  const tiles = $("[data-tiles]");
   const priceBody = $("[data-price-body]");
+  const quote = $("[data-quote]");
+  const chosenBar = $("[data-chosen]");
+  const modelStep = $("[data-step-model]");
+  let changingModel = false;
+
+  const CARD_NAMES = {
+    wyswietlaczZamiennik: "Zamiennik Incell",
+    wyswietlaczOled: "OLED",
+    wyswietlaczOryginalny: "Oryginalny",
+    szybaWyswietlacza: "Sama szyba",
+    bateriaZamiennik: "Zamiennik",
+    bateriaProgramowalna: "Programowalna",
+    bateriaOryginalna: "Oryginalna Apple"
+  };
+
+  function cheapest(items, key) {
+    const amounts = items.map((m) => priceOf(m, key)).filter(Boolean).map((p) => p.amount);
+    return amounts.length ? Math.min(...amounts) : null;
+  }
+
+  function optionCard(part, item, key) {
+    const price = item ? priceOf(item, key) : null;
+    const from = item ? null : cheapest(CENNIK, key);
+    if (item && !price) return "";
+    const chosen = state.basket.has(key);
+    const name = CARD_NAMES[key] || SHORT_NAMES[key];
+    const text = item ? note(item, key) : "";
+    const tag = key === "bateriaZamiennik" ? '<span class="tag">Nasza rada</span>' : "";
+    return `
+      <li class="option${chosen ? " is-chosen" : ""}">
+        <div class="option-head"><h4>${name}</h4>${tag}</div>
+        <p class="option-price">${item ? zl(price.amount) : `<small>od</small> ${zl(from)}`}</p>
+        ${item ? `<span class="time${price.time === CZAS_STANDARD ? " time-now" : ""}">${price.time}</span>` : ""}
+        ${text ? `<p class="option-note">${text}</p>` : ""}
+        ${
+          item
+            ? `<button type="button" class="option-add" data-add="${key}" aria-pressed="${chosen}" aria-label="${chosen ? "Usuń z wyceny" : "Dodaj do wyceny"}: ${SHORT_NAMES[key]}">${chosen ? "✓ W wycenie" : "Dodaj do wyceny"}</button>`
+            : `<button type="button" class="option-add" data-model-change>Wybierz model</button>`
+        }
+      </li>`;
+  }
+
+  function detailView(part, item) {
+    let options;
+    if (!part.keys.length) {
+      options = `
+        <div class="quote-only">
+          <p class="option-price">Darmowa diagnoza</p>
+          <p>Wycenę dostajesz po sprawdzeniu telefonu i nic nie płacisz, jeśli się nie zdecydujesz. Naprawa układu sieciowego trwa zwykle 3–5 dni roboczych, nie zawsze się udaje i niesie ryzyko, że telefon przestanie działać. Mówimy o tym przed rozpoczęciem, a za nieudaną próbę nie pobieramy opłaty.</p>
+          <a class="btn btn-primary" href="tel:+${PHONE}" data-track="phone_part_board">Zadzwoń: 570 222 345</a>
+        </div>`;
+    } else {
+      const cards = part.keys.map((key) => optionCard(part, item, key)).join("");
+      options = cards
+        ? `${!item ? '<p class="pick-first">Ceny zależą od modelu. <button type="button" data-model-change>Wybierz swój</button>, żeby zobaczyć dokładne kwoty.</p>' : ""}
+           ${part.exclusive && item ? '<p class="pick-one">Porównaj i wybierz jeden wariant.</p>' : ""}
+           <ul class="options">${cards}</ul>`
+        : `<p class="quote-only">Dla tego modelu wycenimy naprawę telefonicznie: <a href="tel:+${PHONE}">570 222 345</a>.</p>`;
+    }
+    return `
+      <header class="detail-head"><h3>${part.title}</h3><p>${part.intro}</p></header>
+      ${part.tip ? `<p class="advice">${part.tip}</p>` : ""}
+      ${options}
+      <section class="selfcheck" aria-label="Sprawdź sam">
+        <h4>Zanim zapłacisz, sprawdź sam</h4>
+        <p class="selfcheck-lead">Kilka minut, bez otwierania telefonu. Odhaczaj kolejne kroki.</p>
+        ${adviceView(part, "pricing")}
+      </section>`;
+  }
+
+  function quoteView(item) {
+    const keys = item ? [...state.basket] : [];
+    const total = keys.reduce((sum, key) => sum + priceOf(item, key).amount, 0);
+    const perks = `<ul class="quote-perks"><li>Darmowy dojazd: Rybnik +30 km</li><li>Darmowy telefon zastępczy, gdy zabieramy Twój</li><li>Zaczynamy dopiero po Twojej akceptacji ceny</li></ul>`;
+    if (!keys.length) {
+      return `<h3 id="quote-title">Twoja wycena</h3>
+        <p class="quote-empty">${item ? "Dodaj naprawę, a policzymy razem." : "Wybierz model i naprawę, a policzymy razem."}</p>
+        ${perks}
+        <a class="btn btn-light" href="tel:+${PHONE}" data-track="phone_quote">Wolę zadzwonić</a>`;
+    }
+    return `<h3 id="quote-title">Twoja wycena</h3>
+      <p class="quote-model">${escapeHtml(item.model)}</p>
+      <ul class="quote-lines">${keys
+        .map((key) => `<li><span>${SHORT_NAMES[key]}</span><b>${zl(priceOf(item, key).amount)}</b><button type="button" data-add="${key}" aria-label="Usuń: ${SHORT_NAMES[key]}">✕</button></li>`)
+        .join("")}</ul>
+      <p class="quote-total"><span>Razem</span><strong>${zl(total)}</strong></p>
+      <a class="btn btn-primary" href="https://wa.me/${PHONE}?text=${encodeURIComponent(basketMessage())}" target="_blank" rel="noopener" data-track="whatsapp_quote">Wyślij na WhatsApp</a>
+      <a class="btn btn-light" href="tel:+${PHONE}" data-track="phone_quote">Zadzwoń: 570 222 345</a>
+      ${perks}`;
+  }
 
   function renderPriceSection() {
     const item = current();
-    filterBar.innerHTML = FILTERS.map(
-      (f) => `<button type="button" class="chip" data-filter="${f.id}" aria-pressed="${f.id === state.filter}">${f.name}</button>`
-    ).join("");
+    const part = PART_BY_ID[state.group];
 
-    if (!item) {
-      const popular = ["iPhone 17", "iPhone 16", "iPhone 15", "iPhone 14", "iPhone 13", "iPhone 12", "iPhone 11"];
-      priceBody.innerHTML = `
-        <div class="empty-state">
-          <p><strong>Wybierz swój model, żeby zobaczyć ceny.</strong> Najczęściej naprawiane:</p>
-          <div class="chips">${popular.map((m) => `<button type="button" class="chip" data-popular="${m}">${m}</button>`).join("")}</div>
-        </div>`;
-      return;
-    }
+    const collapsed = Boolean(item) && !changingModel;
+    modelStep.classList.toggle("is-done", collapsed);
+    chosenBar.hidden = !collapsed;
+    if (item) $("[data-chosen-name]").textContent = item.model;
 
-    const groups = PARTS.filter((p) => p.keys.length && (state.filter === "all" || p.id === state.filter));
-    priceBody.innerHTML = `
-      <h3 class="price-model">${escapeHtml(item.model)}</h3>
-      ${groups
-        .map((part) => {
-          const rows = part.keys.map((key) => priceRow(item, key)).join("");
-          if (!rows) return "";
-          return `<section class="price-group"><h4>${part.title}</h4>${part.tip ? `<p class="advice">${part.tip}</p>` : ""}<ul class="price-rows">${rows}</ul></section>`;
-        })
-        .join("")}`;
+    tiles.innerHTML = PARTS.map((p) => {
+      const selected = [...state.basket].some((key) => p.keys.includes(key));
+      return `<button type="button" role="tab" class="tile" data-tile="${p.id}" aria-selected="${p.id === state.group}">
+          <img src="assets/hero/${p.id}.webp" alt="" loading="lazy">
+          <strong>${p.name}</strong><span>${fromPrice(p.id)}</span>
+          ${selected ? '<i aria-label="w wycenie">✓</i>' : ""}
+        </button>`;
+    }).join("");
+
+    priceBody.innerHTML = detailView(part, item);
+    quote.innerHTML = quoteView(item);
+  }
+
+  function showModelPicker() {
+    changingModel = true;
+    renderPriceSection();
+    const input = $('[data-picker="cennik"] input');
+    input.focus({ preventScroll: true });
+    modelStep.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function goToPart(id) {
+    state.group = id;
+    closePanel(false);
+    renderPriceSection();
+    $("#cennik .flow-parts").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // ----------------------------------------------------------------- wycena
@@ -549,6 +605,7 @@
 
   function renderAll() {
     pickerOpen = false;
+    changingModel = false;
     pickers.forEach((p) => p.render());
     renderPanel();
     renderPriceSection();
@@ -572,17 +629,43 @@
       if (state.tab === "diy") track("diy_opened", { part: state.part });
       return;
     }
+    const tile = event.target.closest("[data-tile]");
+    if (tile) {
+      state.group = tile.dataset.tile;
+      renderPriceSection();
+      $(`[data-tile="${state.group}"]`).focus({ preventScroll: true });
+      track("price_part_selected", { part: state.group });
+      return;
+    }
+    const goto = event.target.closest("[data-goto]");
+    if (goto) {
+      goToPart(goto.dataset.goto);
+      return;
+    }
+    if (event.target.closest("[data-model-change]")) {
+      showModelPicker();
+      return;
+    }
+    const advice = event.target.closest("[data-advice]");
+    if (advice) {
+      const place = advice.dataset.place;
+      state.advice[place] = advice.dataset.advice;
+      if (place === "panel") renderPanel();
+      else renderPriceSection();
+      return;
+    }
     const add = event.target.closest("[data-add]");
     if (add) {
       const key = add.dataset.add;
-      const inPanel = panel.contains(add);
+      const container = panel.contains(add) ? panel : quote.contains(add) ? quote : priceBody;
       if (state.basket.has(key)) {
         state.basket.delete(key);
       } else {
-        // W obrębie jednej naprawy (np. trzy rodzaje baterii) wybieramy jeden wariant.
-        const group = SERVICE_BY_KEY[key].naprawa;
+        // Warianty tej samej części (np. trzy baterie) wykluczają się nawzajem.
+        const part = PARTS.find((p) => p.keys.includes(key));
         [...state.basket].forEach((other) => {
-          if (SERVICE_BY_KEY[other].naprawa === group) state.basket.delete(other);
+          const sameService = SERVICE_BY_KEY[other].naprawa === SERVICE_BY_KEY[key].naprawa;
+          if (sameService || (part.exclusive && part.keys.includes(other))) state.basket.delete(other);
         });
         state.basket.add(key);
         track("repair_added", { service: key, model: state.model });
@@ -590,20 +673,8 @@
       renderPanel();
       renderPriceSection();
       renderBasket();
-      const again = $(`[data-add="${key}"]`, inPanel ? panel : priceBody);
+      const again = $(`[data-add="${key}"]`, container);
       if (again) again.focus({ preventScroll: true });
-      return;
-    }
-    const filter = event.target.closest("[data-filter]");
-    if (filter) {
-      state.filter = filter.dataset.filter;
-      renderPriceSection();
-      $(`[data-filter="${state.filter}"]`).focus({ preventScroll: true });
-      return;
-    }
-    const popular = event.target.closest("[data-popular]");
-    if (popular) {
-      setModel(popular.dataset.popular, "popular");
       return;
     }
     if (event.target.closest("[data-change-model]")) {
@@ -617,7 +688,7 @@
       return;
     }
     if (event.target.closest("[data-panel-full]")) {
-      state.filter = "all";
+      state.group = state.part;
       renderPriceSection();
       closePanel(false);
     }
@@ -626,6 +697,20 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closePanel();
   });
+
+  document.addEventListener("change", (event) => {
+    const box = event.target.closest("[data-check]");
+    if (!box) return;
+    if (box.checked) state.checked.add(box.dataset.check);
+    else state.checked.delete(box.dataset.check);
+  });
+
+  // Gdy widać cennik z boczną wyceną, pływający pasek nie jest potrzebny.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => document.body.classList.toggle("in-pricing", entry.isIntersecting), {
+      rootMargin: "-20% 0px -30% 0px"
+    }).observe($("#cennik"));
+  }
 
   // Panel należy do sekcji hero: znika, gdy klient przewinie dalej.
   const hero = $("[data-hero]");

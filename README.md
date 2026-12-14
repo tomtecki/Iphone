@@ -6,6 +6,7 @@ Statyczna strona (czysty HTML/CSS/JS, bez frameworka i bez kroku budowania) dla 
 
 - `index.html` — strona główna: hero z iPhonem 3D rozkładanym na części, cennik, przebieg wizyty, opinie, FAQ, kontakt przez WhatsApp.
 - `home.css`, `app.js`, `phone.js` — style, logika i animacja strony głównej; `poradniki.html` i strony tematyczne z `guide.js` (`styles.css` i `script.js` obsługują starsze podstrony).
+- `porady.js` — porady „sprawdź sam” dla panelu, cennika i poradników; `node narzedzia/aktualizuj-poradniki.js` wpisuje je do stron.
 - `seo-lokalne.md` — SEO lokalne, marka i blokery prawne przed publikacją.
 - `sprawdz-model-iphone.html` — poradnik SEO "jak sprawdzić model iPhone", z linkami do cennika per model.
 - `problemy-z-iphone.html` — poradnik "co zrobić, gdy..." dla najczęstszych usterek, zintegrowany z botem.

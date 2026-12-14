@@ -2,6 +2,11 @@
 
 Ostatnia aktualizacja: 2026-09-23 (wyłączenie czatbota i zakładki „Pomoc” na życzenie klienta)
 
+## 🆕 2026-12-15 — nowy cennik i jedno źródło porad
+
+- Cennik: model → kafel części → porównanie wariantów, „sprawdź sam” pod spodem, wycena w bocznej kolumnie.
+- Porady są w `porady.js`. Po zmianie: `node narzedzia/aktualizuj-poradniki.js` (aktualizuje 7 poradników). `problemy-z-iphone.html` edytuje się ręcznie.
+
 ## 🆕 2026-12-15 — nowa strona (branch `claude/mojiphone-website-iphone-animation-c21ad7`)
 
 - Strona główna od nowa: hero z animacją na zdjęciach (`phone.js`, `assets/hero/`), cennik z wyceną na WhatsApp (`app.js`), treści sprzedażowe.
