@@ -2,6 +2,16 @@
 
 Ostatnia aktualizacja: 2026-09-23 (wyłączenie czatbota i zakładki „Pomoc” na życzenie klienta)
 
+## 🆕 2026-12-15 — nowa strona (branch `claude/mojiphone-website-iphone-animation-c21ad7`)
+
+- Strona główna od nowa: hero z animacją na zdjęciach (`phone.js`, `assets/hero/`), cennik z wyceną na WhatsApp (`app.js`), treści sprzedażowe.
+- Grafiki i film wygenerowane w Gemini (Nano Banana, Veo); logo Apple usunięte z klatek. Na stronie oznaczone jako wizualizacja AI.
+- Wdrożone uwagi klienta z „zmiany na stronie.docx”.
+- Poradniki: `poradniki.html` + 7 stron tematycznych (`guide.js`).
+- Przegląd SEO, prawny i techniczny oraz lista blokerów: **`seo-lokalne.md`**.
+- `styles.css` i `script.js` obsługują tylko starsze podstrony; czatbot nie jest ładowany na stronie głównej.
+- Strony generowano jednorazowym skryptem — dalsze zmiany edytuje się wprost w plikach HTML.
+
 ## ✅ Zrobione
 
 - Struktura strony `index.html`: hero, trust-strip, intro (ze zdjęciem technika), usługi, proces, cennik, lokalizacje, opinie, FAQ, formularz kontaktowy, stopka.
