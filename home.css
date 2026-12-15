@@ -83,7 +83,7 @@ button { cursor: pointer; }
 .hero-scroll { position: relative; }
 .stage-track { display: contents; }
 .stage { position: absolute; left: max(44%, 540px); right: 24px; top: 28px; bottom: 108px; container-type: size; }
-.rig { --e: 1; position: absolute; left: 50%; top: 50%; aspect-ratio: 1730 / 1300; width: min(100cqw, 100cqh * 1730 / 1300); transform: translate(-50%, -50%); }
+.rig { --e: 1; position: absolute; left: 50%; top: 50%; aspect-ratio: 1624 / 1300; width: min(100cqw, 100cqh * 1624 / 1300); transform: translate(-50%, -50%); }
 .part {
   --d: calc((7 - var(--z)) * 0.05); /* części ruszają po kolei */
   --pe: clamp(0, calc((var(--e) - var(--d)) / (1 - var(--d))), 1);

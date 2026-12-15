@@ -577,7 +577,7 @@
     tiles.innerHTML = PARTS.map((p) => {
       const selected = [...state.basket].some((key) => p.keys.includes(key));
       return `<button type="button" role="tab" class="tile" data-tile="${p.id}" aria-selected="${p.id === state.group}">
-          <img src="assets/hero/${p.id}.webp" alt="" loading="lazy">
+          <img src="assets/hero/${p.id}.webp?v=18" alt="" loading="lazy">
           <strong>${p.name}</strong><span>${fromPrice(p.id)}</span>
           ${selected ? '<i aria-label="w wycenie">✓</i>' : ""}
         </button>`;
