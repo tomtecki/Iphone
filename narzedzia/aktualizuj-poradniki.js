@@ -24,7 +24,7 @@ for (const [key, porada] of Object.entries(PORADY)) {
       : "";
 
   const block = `${start}
-        <h2>Sprawdź sam w kilka minut</h2>
+        <h2>Pierwsza pomoc: sprawdź w kilka minut</h2>
         <ol class="diy-steps">${items(porada.kroki)}</ol>${restart}
         <h2>Co oznacza wynik</h2>
         <table><tbody>${porada.wyniki.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table>

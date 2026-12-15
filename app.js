@@ -25,7 +25,7 @@
       porady: ["screen"], exclusive: true,
       name: "Ekran",
       title: "Wyświetlacz i szyba",
-      intro: "Pęknięcie, pasy, plamy albo dotyk, który nie słucha.",
+      intro: "Pęknięta szyba, pasy albo dotyk, który nie słucha. Przywrócimy mu gładką twarz.",
       keys: ["wyswietlaczZamiennik", "wyswietlaczOled", "wyswietlaczOryginalny", "szybaWyswietlacza"]
     },
     {
@@ -33,7 +33,7 @@
       porady: ["battery"], exclusive: true,
       name: "Bateria",
       title: "Bateria",
-      intro: "Krótko trzyma, telefon się wyłącza albo sam grzeje.",
+      intro: "Krótko trzyma, sam się wyłącza albo się grzeje. Pora dać mu nowe siły.",
       keys: ["bateriaZamiennik", "bateriaProgramowalna", "bateriaOryginalna"]
     },
     {
@@ -41,7 +41,7 @@
       porady: ["back"],
       name: "Tylna klapka",
       title: "Szkło tylne (klapka)",
-      intro: "Wymieniamy samo szkło, razem z ramką wyspy aparatów. Boki telefonu zostają.",
+      intro: "Wymieniamy samo szkło z ramką wyspy aparatów, boki zostają. Po upadku nie będzie śladu na plecach.",
       keys: ["szybaTylna"]
     },
     {
@@ -49,7 +49,7 @@
       porady: ["camera"],
       name: "Aparat",
       title: "Aparaty i szkło obiektywu",
-      intro: "Zdjęcia nieostre, obraz drży, czarny ekran w aparacie albo pęknięte oczko.",
+      intro: "Nieostre zdjęcia, drżący obraz albo pęknięte oczko. Twoje wspomnienia znów mają być ostre.",
       keys: ["kameraTylna", "szkloAparatu", "kameraPrzednia"]
     },
     {
@@ -66,7 +66,7 @@
       porady: ["speaker"],
       name: "Głośniki",
       title: "Głośniki",
-      intro: "Cicho, trzeszczy albo cisza w słuchawce.",
+      intro: "Cicho, trzeszczy albo cisza w słuchawce. Pomożemy Wam znów się usłyszeć.",
       keys: ["regeneracjaGlosnikow", "glosnikGorny", "glosnikDolny"],
       tip: "Gdy głośnik gra cicho, brzęczy lub trzeszczy, zwykle wystarczy regeneracja i nowa siatka."
     },
@@ -519,8 +519,8 @@
       ${part.tip ? `<p class="advice">${part.tip}</p>` : ""}
       ${options}
       <section class="selfcheck" aria-label="Sprawdź sam">
-        <h4>Zanim zapłacisz, sprawdź sam</h4>
-        <p class="selfcheck-lead">Kilka minut, bez otwierania telefonu. Odhaczaj kolejne kroki.</p>
+        <h4>Pierwsza pomoc, zanim przyjedziemy</h4>
+        <p class="selfcheck-lead">Kilka minut, bez otwierania telefonu. Czasem to wystarczy, a jeśli nie, jesteśmy pod telefonem.</p>
         ${adviceView(part, "pricing")}
       </section>`;
   }
@@ -530,12 +530,12 @@
     const total = keys.reduce((sum, key) => sum + priceOf(item, key).amount, 0);
     const perks = `<ul class="quote-perks"><li>Darmowy dojazd: Rybnik +30 km</li><li>Darmowy telefon zastępczy, gdy zabieramy Twój</li><li>Zaczynamy dopiero po Twojej akceptacji ceny</li></ul>`;
     if (!keys.length) {
-      return `<h3 id="quote-title">Twoja wycena</h3>
-        <p class="quote-empty">${item ? "Dodaj naprawę, a policzymy razem." : "Wybierz model i naprawę, a policzymy razem."}</p>
+      return `<h3 id="quote-title">Plan naprawy</h3>
+        <p class="quote-empty">${item ? "Dodaj naprawę, a ułożymy plan leczenia." : "Wybierz model i dolegliwość, a ułożymy plan leczenia."}</p>
         ${perks}
         <a class="btn btn-light" href="tel:+${PHONE}" data-track="phone_quote">Wolę zadzwonić</a>`;
     }
-    return `<h3 id="quote-title">Twoja wycena</h3>
+    return `<h3 id="quote-title">Plan naprawy</h3>
       <p class="quote-model">${escapeHtml(item.model)}</p>
       <ul class="quote-lines">${keys
         .map((key) => `<li><span>${SHORT_NAMES[key]}</span><b>${zl(priceOf(item, key).amount)}</b><button type="button" data-add="${key}" aria-label="Usuń: ${SHORT_NAMES[key]}">✕</button></li>`)
@@ -747,7 +747,7 @@
     event.preventDefault();
     const data = new FormData(form);
     const message = [
-      "Dzień dobry, proszę o wycenę naprawy.",
+      "Dzień dobry, mój iPhone potrzebuje pomocy. Proszę o wycenę.",
       data.get("imie") && `Imię: ${data.get("imie")}`,
       data.get("model") && `Model: ${data.get("model")}`,
       data.get("miejsce") && `Miejscowość: ${data.get("miejsce")}`,

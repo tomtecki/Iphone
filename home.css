@@ -84,7 +84,8 @@ button { cursor: pointer; }
   position: absolute; z-index: var(--z);
   left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
   margin: 0; padding: 0; border: 0; background: none;
-  transition: left 1.1s cubic-bezier(0.65, 0, 0.25, 1), top 1.1s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.3s, filter 0.25s, translate 0.25s;
+  transition: left 2s cubic-bezier(0.45, 0, 0.2, 1), top 2s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.35s, filter 0.25s, translate 0.25s;
+  transition-delay: calc((8 - var(--z)) * 45ms), calc((8 - var(--z)) * 45ms), 0s, 0s, 0s; /* części ruszają po kolei */
 }
 .part img { width: 100%; height: 100%; object-fit: contain; }
 button.part:hover, button.part:focus-visible { translate: 0 -8px; filter: drop-shadow(0 14px 18px rgba(226, 18, 122, 0.4)); }
@@ -105,10 +106,15 @@ button.part:hover, button.part:focus-visible { translate: 0 -8px; filter: drop-s
 .turn {
   position: absolute; z-index: 20; left: 50%; top: 50%; height: calc(var(--ch) * 1%); width: calc(var(--cw) * 1%);
   transform: translate(-50%, -50%); touch-action: pan-y; cursor: grab;
-  opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
+  transition: left 2s cubic-bezier(0.45, 0, 0.2, 1), top 2s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.7s ease 0.2s, visibility 0s 0.9s;
 }
+/* rozkładanie: film jedzie na miejsce ekranu i w tym samym ruchu w niego przenika */
+.rig[data-state="open"] .turn { left: calc(var(--sx) * 1%); top: calc(var(--sy) * 1%); opacity: 0; visibility: hidden; }
 .rig[data-state="whole"] .turn { opacity: 1; visibility: visible; transition: none; }
-.rig.is-entering .turn { animation: turn-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* składanie: części zjeżdżają się, a film pojawia się na końcu */
+.rig[data-state="stacked"] .turn { opacity: 1; visibility: visible; transition: opacity 0.6s ease 1.5s, visibility 0s 1.5s; }
+.rig[data-state="stacked"] .part:not([data-part="screen"]) { opacity: 0; transition: left 2s cubic-bezier(0.6, 0, 0.2, 1), top 2s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.7s ease 1.2s; }
+.rig.is-entering .turn { animation: turn-in 1.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes turn-in { from { translate: 0 30%; opacity: 0; } }
 .js .rig:not(.is-ready) .part, .js .rig:not(.is-ready) .part-label { visibility: hidden; }
 
@@ -119,7 +125,7 @@ button.part:hover, button.part:focus-visible { translate: 0 -8px; filter: drop-s
   box-shadow: 0 8px 22px rgba(29, 30, 39, 0.12);
   opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
 }
-.rig[data-state="open"] .part-label { opacity: 1; visibility: visible; transition-delay: 0.9s; }
+.rig[data-state="open"] .part-label { opacity: 1; visibility: visible; transition-delay: 1.9s; }
 .part-label strong { font-size: 0.92rem; }
 .part-label small { font-size: 0.78rem; color: var(--slate); }
 .part-label:hover, .rig[data-active="screen"] .part-label[data-part="screen"],
@@ -378,6 +384,7 @@ textarea { resize: vertical; }
   .part { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%); height: calc(var(--mh) * 1%); }
   .rig[data-state="stacked"] .part, .rig[data-state="whole"] .part { left: calc(50% - var(--mw) * 0.5%); top: calc(34% - var(--mh) * 0.5%); }
   .turn { top: 34%; height: calc(var(--mch) * 1%); width: calc(var(--mcw) * 1%); }
+  .rig[data-state="open"] .turn { left: calc(var(--msx) * 1%); top: calc(var(--msy) * 1%); }
   .part-label { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); padding: 0.2rem 0.5rem; border-radius: 9px; }
   .part-label strong { font-size: 0.75rem; }
   .part-label small { font-size: 0.68rem; }
@@ -507,9 +514,9 @@ body { isolation: isolate; }
 .will-reveal { opacity: 0; }
 
 /* rozłożone części delikatnie unoszą się w powietrzu */
-.rig[data-state="open"] .part img { animation: float 6s ease-in-out 1.2s infinite alternate; }
-.rig[data-state="open"] .part:nth-child(even) img { animation-duration: 7.5s; animation-direction: alternate-reverse; }
-@keyframes float { from { translate: 0 -5px; } to { translate: 0 5px; } }
+.rig[data-state="open"] .part img { animation: float 12s ease-in-out 2.6s infinite; }
+.rig[data-state="open"] .part:nth-child(even) img { animation-duration: 15s; animation-direction: reverse; }
+@keyframes float { 0%, 100% { translate: 0 0; } 25% { translate: 0 -5px; } 75% { translate: 0 5px; } }
 
 /* linia pod krokami wizyty rysuje się po kolei */
 .steps li { position: relative; }
