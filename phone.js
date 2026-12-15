@@ -1,6 +1,8 @@
-// Animacja hero na zdjęciach: telefon obraca się (sekwencja klatek), po czym
-// rozkłada na części (osobne wycinki zdjęcia). Bez bibliotek. Bez JavaScriptu
-// widać po prostu rozłożony telefon.
+// Animacja hero na zdjęciach. Telefon obraca się bez przerwy (łagodne
+// kołysanie tam i z powrotem), a gdy ktoś zacznie przewijać, ustawia się
+// przodem i rozkłada na części wraz z przewijaniem (na komputerze hero
+// „przykleja się” na czas przewijania). Bez JavaScriptu widać po prostu
+// rozłożony telefon.
 (() => {
   "use strict";
 
@@ -8,13 +10,16 @@
   const rig = document.querySelector("[data-rig]");
   if (!hero || !rig) return;
 
+  const wrapper = document.querySelector("[data-hero-scroll]");
   const canvas = rig.querySelector("[data-turn]");
   const replay = document.querySelector("[data-replay]");
   const context = canvas.getContext("2d");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const desktop = window.matchMedia("(min-width: 961px)");
   const COUNT = Number(canvas.dataset.frames);
-  const TURN_MS = 5000; // obrót od tyłu do przodu
-  const EXPLODE_AT = 0.86; // rozkładanie rusza, zanim obrót się skończy
+  const SWAY_S = 11; // pełny cykl kołysania: tył, przód, tył
+  const PIN_VH = 1.3; // ile ekranów przewijania trwa rozkładanie (komputer)
+  const MOBILE_VH = 0.55; // jak wysoko trzeba przewinąć na telefonie
   const VERSION = "3"; // zmień po podmianie klatek, żeby przeglądarki pobrały nowe
   // Kąt telefonu w każdej klatce (stopnie): mały = przód, duży = tył.
   // Dzięki temu obrót ma równą prędkość, choć film jej nie miał.
@@ -60,12 +65,12 @@
     });
   }
 
-  // position może być ułamkiem: dwie sąsiednie klatki przenikają się,
-  // więc ruch jest płynny także między klatkami.
+  // position może być ułamkiem: dwie sąsiednie klatki przenikają się.
   function draw(position) {
     current = Math.min(COUNT - 1, Math.max(0, position));
     let index = Math.floor(current);
     if (!frames[index]) index -= index % 2; // nieparzyste mogą jeszcze się ładować
+    if (!frames[index]) return;
     const next = frames[index + 1];
     const mix = current - Math.floor(current);
     context.clearRect(0, 0, canvas.width, canvas.height);
@@ -85,77 +90,120 @@
     return i - 1 + (angle - ANGLES[i - 1]) / (ANGLES[i] - ANGLES[i - 1]);
   }
 
-  // Łagodny start i miękkie wyhamowanie.
-  function ease(t) {
-    return 0.5 - 0.5 * Math.cos(Math.PI * t);
+  // Kąt kołysania: płynny sinus od tyłu do przodu i z powrotem, więc ruch nie
+  // ma zatrzymań ani skoków. phase rośnie z czasem.
+  const BACK = ANGLES[ANGLES.length - 1];
+  const FRONT = ANGLES[0];
+  let phase = 0; // 0 = tył
+  const swayAngle = (p) => BACK + (FRONT - BACK) * (0.5 - 0.5 * Math.cos(p));
+
+  // ------------------------------------------------- rozkładanie od przewijania
+
+  // e: 0 = telefon złożony, 1 = rozłożony. CSS (--e na .rig) układa części.
+  let shown = reducedMotion ? 1 : 0;
+  let target = shown;
+  let running = false;
+  let lastTime = 0;
+
+  function pinDistance() {
+    return Math.max(1, wrapper.offsetHeight - hero.offsetHeight);
   }
 
-  // Od tyłu do przodu, w jedną stronę. onNearEnd uruchamia rozkładanie w ruchu.
-  let spinId = 0;
-  function spin(onNearEnd) {
-    const id = ++spinId;
-    const from = ANGLES[ANGLES.length - 1];
-    const to = ANGLES[0];
-    let start = null;
-    let fired = false;
-    const step = (now) => {
-      if (id !== spinId) return;
-      start ??= now;
-      const t = Math.min(1, (now - start) / TURN_MS);
-      draw(frameAt(from + (to - from) * ease(t)));
-      if (!fired && t >= EXPLODE_AT) {
-        fired = true;
-        onNearEnd();
-      }
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  // ------------------------------------------------------------------- stany
-
-  // "whole": złożony telefon (klatki), "stacked": części ułożone w jednym
-  // miejscu, "open": rozłożone i klikalne.
-  function setState(state) {
-    rig.dataset.state = state;
-    replay.textContent = state === "open" ? "Złóż telefon" : "Rozłóż na części";
-  }
-
-  // Obraz z filmu jedzie na miejsce ekranu i przenika w niego (CSS), bez pauzy.
-  function explode() {
-    if (rig.dataset.state !== "open") setState("open");
-  }
-
-  function assemble() {
-    spinId += 1;
-    draw(0);
-    setState("stacked");
-    window.setTimeout(() => {
-      if (rig.dataset.state === "stacked") setState("whole");
-    }, 2400);
-  }
-
-  function intro() {
-    setState("whole");
-    draw(COUNT - 1);
-    rig.classList.add("is-entering");
-    spin(explode); // spin() dalej rysuje, gdy części już się rozsuwają
-  }
-
-  replay.addEventListener("click", () => {
-    if (rig.dataset.state === "open") assemble();
-    else {
-      spinId += 1;
-      explode();
+  function scrollProgress() {
+    if (desktop.matches && wrapper) {
+      const header = document.querySelector(".header");
+      const top = wrapper.getBoundingClientRect().top - (header ? header.offsetHeight : 0);
+      return Math.min(1, Math.max(0, -top / pinDistance()));
     }
+    return Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * MOBILE_VH)));
+  }
+
+  function readTarget() {
+    if (reducedMotion || rig.dataset.active) return 1; // wybrana część: zawsze rozłożony
+    return Math.min(1, Math.max(0, (scrollProgress() - 0.03) / 0.8));
+  }
+
+  const smooth = (t) => t * t * (3 - 2 * t);
+
+  function render(dt) {
+    const e = smooth(shown); // 0 = złożony, 1 = rozłożony
+    rig.style.setProperty("--e", e.toFixed(4));
+    const state = e > 0.985 ? "open" : e > 0.004 ? "moving" : "whole";
+    if (rig.dataset.state !== state) rig.dataset.state = state;
+    replay.textContent = e > 0.5 ? "Złóż telefon" : "Rozłóż na części";
+
+    // Obraz z filmu widać tylko na początku rozkładania.
+    if (loaded && e < 0.4 && !dragging) {
+      phase += (dt * 2 * Math.PI) / SWAY_S;
+      // Przy rozkładaniu kołysanie płynnie dochodzi do ujęcia z przodu.
+      const toFront = smooth(Math.min(1, e / 0.16));
+      draw(frameAt(swayAngle(phase) * (1 - toFront) + FRONT * toFront));
+    }
+  }
+
+  // Pętla działa, gdy hero jest widoczne: kołysanie trwa, dopóki nikt nie przewija.
+  let visible = true;
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
+    lastTime = now;
+    target = readTarget();
+    shown += (target - shown) * (1 - Math.exp(-dt * 7)); // wygładza przewijanie kółkiem
+    if (Math.abs(target - shown) < 0.0008) shown = target;
+    render(dt);
+    const idle = shown === target && (reducedMotion || shown > 0.4 || !loaded);
+    if (visible && !idle) requestAnimationFrame(tick);
+    else running = false;
+  }
+
+  function wake() {
+    if (running || !visible) return;
+    running = true;
+    lastTime = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  function layout() {
+    if (!wrapper) return;
+    const header = document.querySelector(".header");
+    wrapper.style.setProperty("--header-h", `${header ? header.offsetHeight : 66}px`);
+    wrapper.style.setProperty("--hero-h", `${hero.offsetHeight}px`);
+    wrapper.style.setProperty("--pin-vh", String(PIN_VH));
+    wake();
+  }
+
+  if (!reducedMotion) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) wake();
+      }).observe(hero);
+    }
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", layout);
+    desktop.addEventListener("change", layout);
+  }
+  document.addEventListener("mi:active", (event) => {
+    if (event.detail.id) rig.dataset.active = event.detail.id;
+    else delete rig.dataset.active;
+    wake();
   });
 
-  // Złożony telefon można obracać palcem lub myszą; kliknięcie go rozkłada.
+  // Przycisk pod telefonem przewija do rozłożonego albo z powrotem do złożonego.
+  replay.addEventListener("click", () => {
+    const opening = shown < 0.5;
+    const header = document.querySelector(".header");
+    const offset = wrapper ? wrapper.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) : 0;
+    const full = desktop.matches ? offset + pinDistance() * 0.9 : window.innerHeight * MOBILE_VH;
+    window.scrollTo({ top: opening ? full : 0, behavior: "smooth" });
+  });
+
+  // Telefon można dotknąć i obrócić; po puszczeniu kołysanie rusza od tego miejsca.
   let drag = null;
+  let dragging = false;
   let moved = 0;
   canvas.addEventListener("pointerdown", (event) => {
-    spinId += 1;
     drag = { x: event.clientX, frame: current };
+    dragging = true;
     moved = 0;
     canvas.setPointerCapture(event.pointerId);
   });
@@ -165,44 +213,38 @@
     moved = Math.max(moved, Math.abs(dx));
     draw(drag.frame - (dx / 320) * (COUNT - 1)); // 320 px = od przodu do tyłu
   });
-  canvas.addEventListener("pointerup", () => {
+  function endDrag() {
+    if (!drag) return;
     drag = null;
-    if (moved < 6) {
-      spinId += 1;
-      explode();
-    }
-  });
-  canvas.addEventListener("pointercancel", () => (drag = null));
-
-  document.addEventListener("mi:active", (event) => {
-    const id = event.detail.id;
-    if (id) {
-      rig.dataset.active = id;
-      if (loaded) {
-        spinId += 1;
-        explode();
-      }
-    } else {
-      delete rig.dataset.active;
-    }
-  });
-
-  if (reducedMotion) {
-    setState("open");
-  } else {
-    setState("whole");
+    dragging = false;
+    // Faza kołysania odpowiadająca bieżącej klatce, żeby ruch nie skoczył.
+    const u = (ANGLES[Math.round(current)] - BACK) / (FRONT - BACK);
+    phase = Math.acos(Math.min(1, Math.max(-1, 1 - 2 * u)));
+    if (moved < 6) replay.click();
+    wake();
   }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  // ------------------------------------------------------------------ start
+
+  layout();
+  target = readTarget();
+  shown = reducedMotion ? 1 : target; // odświeżenie w połowie strony: od razu właściwy stan
+  render(0);
   load()
     .then(() => {
       loaded = true;
       replay.hidden = false;
       rig.classList.add("is-ready");
-      if (reducedMotion) draw(0);
-      else if (!rig.dataset.active) intro();
-      else explode();
+      if (reducedMotion) return;
+      if (shown > 0.004) draw(0);
+      else if (!rig.dataset.active) rig.classList.add("is-entering");
+      wake();
     })
     .catch(() => {
-      // Klatki się nie wczytały: pokazujemy rozłożone części.
-      setState("open");
+      // Klatki się nie wczytały: zostaje rozłożony telefon.
+      shown = target = 1;
+      render(0);
     });
 })();

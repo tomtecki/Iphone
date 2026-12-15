@@ -19,14 +19,14 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
-    <link rel="stylesheet" href="home.css?v=20261215-6">
+    <link rel="stylesheet" href="home.css?v=20261215-9">
     <script defer src="https://analytics.iphone.showflow.pl/script.js" data-website-id="72b84c69-a97a-42fa-a1d1-c10e87437836"></script>
     <script>document.documentElement.classList.add("js")</script>
     <link rel="preload" href="assets/hero/turn/108.webp?v=3" as="image">
-    <script src="cennik.js?v=20261215-6" defer></script>
-    <script src="porady.js?v=20261215-6" defer></script>
-    <script src="app.js?v=20261215-6" defer></script>
-    <script src="phone.js?v=20261215-6" defer></script>
+    <script src="cennik.js?v=20261215-9" defer></script>
+    <script src="porady.js?v=20261215-9" defer></script>
+    <script src="app.js?v=20261215-9" defer></script>
+    <script src="phone.js?v=20261215-9" defer></script>
     <!-- TODO przed publikacją: potwierdź adres, godziny i NIP (patrz seo-lokalne.md). -->
     <script type="application/ld+json">
 {
@@ -325,7 +325,7 @@
  ]
 }
     </script>
-    <script src="motion.js?v=20261215-6" defer></script>
+    <script src="motion.js?v=20261215-9" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -346,6 +346,7 @@
       <a class="btn btn-dark header-phone" href="tel:+48570222345" data-track="phone_header">570 222 345</a>
     </header>
     <main id="main">
+      <div class="hero-scroll" data-hero-scroll>
       <section class="hero" id="naprawy" data-hero aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">Naprawa iPhone w&nbsp;Rybniku. Twój telefon w&nbsp;najlepszych rękach.</h1>
@@ -359,23 +360,23 @@
 
         <div class="stage" data-stage>
           <div class="rig" data-rig data-state="open">
-            <button type="button" class="part" data-part="back" tabindex="-1" aria-label="Tylna klapka" style="--x:83.131;--y:3.154;--w:16.215;--h:81.385;--mx:71.083;--my:2.116;--mw:28.917;--mh:55.979;--z:1"><img src="assets/hero/back.webp" alt="" width="347" height="1058"></button>
-            <button type="button" class="part" data-part="camera" tabindex="-1" aria-label="Aparat" style="--x:68.879;--y:6.769;--w:12.150;--h:19.923;--mx:55.417;--my:65.344;--mw:21.667;--mh:13.704;--z:2"><img src="assets/hero/camera.webp" alt="" width="260" height="259"></button>
-            <button type="button" class="part" data-part="charging" tabindex="-1" aria-label="Ładowanie" style="--x:21.729;--y:83.462;--w:11.636;--h:14.000;--mx:56.667;--my:86.772;--mw:20.750;--mh:9.630;--z:3"><img src="assets/hero/charging.webp" alt="" width="249" height="182"></button>
-            <button type="button" class="part" data-part="speaker" tabindex="-1" aria-label="Głośniki" style="--x:69.579;--y:86.231;--w:8.178;--h:10.231;--mx:82.500;--my:68.783;--mw:14.583;--mh:7.037;--z:4"><img src="assets/hero/speaker.webp" alt="" width="175" height="133"></button>
-            <button type="button" class="part" data-part="board" tabindex="-1" aria-label="Płyta główna" style="--x:34.953;--y:11.308;--w:11.729;--h:49.154;--mx:28.333;--my:64.286;--mw:20.917;--mh:33.810;--z:5"><img src="assets/hero/board.webp" alt="" width="251" height="639"></button>
-            <button type="button" class="part" data-part="battery" tabindex="-1" aria-label="Bateria" style="--x:20.187;--y:23.846;--w:12.243;--h:47.000;--mx:1.667;--my:65.608;--mw:21.833;--mh:32.328;--z:6"><img src="assets/hero/battery.webp" alt="" width="262" height="611"></button>
-            <div class="part part-frame" style="--x:48.598;--y:2.615;--w:18.318;--h:82.538;--mx:34.583;--my:1.693;--mw:32.667;--mh:56.772;--z:7"><img src="assets/hero/frame.webp" alt="" width="392" height="1073"></div>
-            <button type="button" class="part" data-part="screen" tabindex="-1" aria-label="Ekran" style="--x:0.701;--y:3.154;--w:16.776;--h:81.385;--mx:0.000;--my:2.116;--mw:29.917;--mh:55.979;--z:8"><img src="assets/hero/screen.webp" alt="" width="359" height="1058"></button>
-            <button type="button" class="part-label" data-part="screen" tabindex="-1" style="--x:9.112;--y:73.846;--mx:15.000;--my:50.794"><strong>Ekran</strong><small></small></button>
-            <button type="button" class="part-label" data-part="battery" tabindex="-1" style="--x:26.308;--y:20.154;--mx:12.500;--my:62.698"><strong>Bateria</strong><small></small></button>
-            <button type="button" class="part-label" data-part="back" tabindex="-1" style="--x:91.262;--y:73.846;--mx:85.417;--my:50.794"><strong>Tylna klapka</strong><small></small></button>
-            <button type="button" class="part-label" data-part="camera" tabindex="-1" style="--x:74.953;--y:3.077;--mx:66.250;--my:63.228"><strong>Aparat</strong><small></small></button>
-            <button type="button" class="part-label" data-part="charging" tabindex="-1" style="--x:27.570;--y:80.385;--mx:67.083;--my:84.127"><strong>Ładowanie</strong><small></small></button>
-            <button type="button" class="part-label" data-part="speaker" tabindex="-1" style="--x:73.645;--y:82.308;--mx:89.583;--my:78.307"><strong>Głośniki</strong><small></small></button>
-            <button type="button" class="part-label" data-part="board" tabindex="-1" style="--x:40.794;--y:7.692;--mx:38.750;--my:61.376"><strong>Płyta główna</strong><small></small></button>
-            <canvas class="turn" data-turn data-frames="109" width="298" height="620" style="--sx:9.089;--sy:43.846;--msx:14.958;--msy:30.106;--ch:85.432;--cw:24.945;--mch:58.763;--mcw:44.484" role="img" aria-label="Obracający się iPhone; kliknij, aby rozłożyć na części"></canvas>
+            <button type="button" class="part" data-part="back" tabindex="-1" aria-label="Tylna klapka" style="--x:79.133;--y:3.154;--w:20.058;--h:81.385;--mx:58.333;--my:2.116;--mw:28.917;--mh:55.979;--z:1"><img src="assets/hero/back.webp" alt="" width="347" height="1058"></button>
+            <button type="button" class="part" data-part="camera" tabindex="-1" aria-label="Aparat" style="--x:61.503;--y:6.769;--w:15.029;--h:19.923;--mx:55.417;--my:65.344;--mw:21.667;--mh:13.704;--z:2"><img src="assets/hero/camera.webp" alt="" width="260" height="259"></button>
+            <button type="button" class="part" data-part="charging" tabindex="-1" aria-label="Ładowanie" style="--x:26.879;--y:83.462;--w:14.393;--h:14.000;--mx:56.667;--my:86.772;--mw:20.750;--mh:9.630;--z:3"><img src="assets/hero/charging.webp" alt="" width="249" height="182"></button>
+            <button type="button" class="part" data-part="speaker" tabindex="-1" aria-label="Głośniki" style="--x:62.370;--y:86.231;--w:10.116;--h:10.231;--mx:82.500;--my:68.783;--mw:14.583;--mh:7.037;--z:4"><img src="assets/hero/speaker.webp" alt="" width="175" height="133"></button>
+            <button type="button" class="part" data-part="board" tabindex="-1" aria-label="Płyta główna" style="--x:43.237;--y:11.308;--w:14.509;--h:49.154;--mx:28.333;--my:64.286;--mw:20.917;--mh:33.810;--z:5"><img src="assets/hero/board.webp" alt="" width="251" height="639"></button>
+            <button type="button" class="part" data-part="battery" tabindex="-1" aria-label="Bateria" style="--x:24.971;--y:23.846;--w:15.145;--h:47.000;--mx:1.667;--my:65.608;--mw:21.833;--mh:32.328;--z:6"><img src="assets/hero/battery.webp" alt="" width="262" height="611"></button>
+            <button type="button" class="part" data-part="screen" tabindex="-1" aria-label="Ekran" style="--x:0.867;--y:3.154;--w:20.751;--h:81.385;--mx:11.667;--my:2.116;--mw:29.917;--mh:55.979;--z:7"><img src="assets/hero/screen.webp" alt="" width="359" height="1058"></button>
+            <button type="button" class="part-label" data-part="screen" tabindex="-1" style="--x:11.272;--y:73.846;--mx:26.667;--my:50.794"><strong>Ekran</strong><small></small></button>
+            <button type="button" class="part-label" data-part="battery" tabindex="-1" style="--x:32.543;--y:20.154;--mx:12.500;--my:62.698"><strong>Bateria</strong><small></small></button>
+            <button type="button" class="part-label" data-part="back" tabindex="-1" style="--x:89.191;--y:73.846;--mx:73.333;--my:50.794"><strong>Tylna klapka</strong><small></small></button>
+            <button type="button" class="part-label" data-part="camera" tabindex="-1" style="--x:69.017;--y:3.077;--mx:66.250;--my:63.228"><strong>Aparat</strong><small></small></button>
+            <button type="button" class="part-label" data-part="charging" tabindex="-1" style="--x:34.104;--y:80.385;--mx:67.083;--my:84.127"><strong>Ładowanie</strong><small></small></button>
+            <button type="button" class="part-label" data-part="speaker" tabindex="-1" style="--x:67.399;--y:82.308;--mx:89.583;--my:78.307"><strong>Głośniki</strong><small></small></button>
+            <button type="button" class="part-label" data-part="board" tabindex="-1" style="--x:50.462;--y:7.692;--mx:38.750;--my:61.376"><strong>Płyta główna</strong><small></small></button>
+            <canvas class="turn" data-turn data-frames="109" width="298" height="620" style="--sx:11.243;--sy:43.846;--msx:26.625;--msy:30.106;--ch:85.523;--cw:30.889;--mch:58.825;--mcw:44.532" role="img" aria-label="Obracający się iPhone; kliknij, aby rozłożyć na części"></canvas>
           </div>
+          <p class="scroll-hint" aria-hidden="true">Przewiń, aby rozłożyć telefon <span></span></p>
           <p class="stage-note">Wizualizacja poglądowa (grafika AI). Budowa zależy od modelu.</p>
         </div>
 
@@ -405,6 +406,7 @@
           </div>
         </aside>
       </section>
+      </div>
 
       <ul class="promises" aria-label="Jak dbamy o Twój iPhone">
         <li><strong>Przyjeżdżamy do niego</strong><span>darmowy dojazd na terenie Rybnika +30 km</span></li>

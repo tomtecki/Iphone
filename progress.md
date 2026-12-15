@@ -2,6 +2,11 @@
 
 Ostatnia aktualizacja: 2026-09-23 (wyłączenie czatbota i zakładki „Pomoc” na życzenie klienta)
 
+## 🆕 2026-12-15 — rozkładanie od przewijania
+
+- Telefon cały czas łagodnie kołysze się (tył–przód–tył, `SWAY_S` w `phone.js`) i rozkłada się dopiero wraz z przewijaniem strony (`phone.js`, zmienna `--e` na `.rig`). Na komputerze hero „przykleja się” na ok. 1,3 ekranu przewijania, na telefonie rozkłada się przy pierwszych ~55% ekranu.
+- Usunięta ramka (środkowa część) — nie ma do niej usługi.
+
 ## 🆕 2026-12-15 — płynniejsza animacja telefonu
 
 - Film z Gemini zawracał w połowie, więc zostało 109 klatek (`assets/hero/turn/000–108.webp`, ok. 0,9 MB): jeden obrót od tyłu do przodu o stałej prędkości kątowej (tablica `ANGLES` w `phone.js`), rozkładanie rusza w trakcie, a obraz z filmu przenika w zdjęcie ekranu.
