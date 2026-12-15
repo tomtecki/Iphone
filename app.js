@@ -189,7 +189,11 @@
 
   function setModel(name, source) {
     const item = findModel(name);
-    if (!item || state.model === name) return;
+    if (!item) return;
+    if (state.model === name) {
+      renderAll();
+      return;
+    }
     state.model = name;
     state.basket.clear();
     try {
@@ -220,13 +224,16 @@
     const generations = $("[data-generations]", root);
     const variants = $("[data-variants]", root);
     let openGeneration = null;
+    let shownModel = null;
 
     const modelButton = (item, label) =>
       `<button type="button" class="chip" data-model="${escapeHtml(item.model)}" aria-pressed="${item.model === state.model}">${escapeHtml(label)}</button>`;
 
     function render() {
-      const item = current();
-      if (item) openGeneration = item.generation;
+      if (state.model !== shownModel) {
+        shownModel = state.model;
+        openGeneration = current()?.generation ?? openGeneration;
+      }
       generations.innerHTML = GENERATIONS.map(
         (g) => `<button type="button" class="chip" data-generation="${escapeHtml(g)}" aria-pressed="${g === openGeneration}">${generationLabel(g)}</button>`
       ).join("");
