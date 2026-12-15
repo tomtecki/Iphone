@@ -10,9 +10,9 @@
 // =====================================================================
 
 const RESTART = {
-  nowe: "Naciśnij i puść przycisk głośniej, potem ciszej, a następnie trzymaj przycisk boczny, aż zobaczysz logo Apple.",
-  siodemka: "Trzymaj jednocześnie przycisk boczny i ciszej, aż zobaczysz logo Apple.",
-  starsze: "Trzymaj jednocześnie przycisk Początek (pod ekranem) i przycisk zasilania, aż zobaczysz logo Apple."
+  nowe: "Naciśnij i puść przycisk głośniej, naciśnij i puść przycisk ciszej, następnie wciśnij i trzymaj przycisk boczny On/Off. Trzymaj około 30 sekund, aż zobaczysz logo Apple. W tym czasie pojawi się na ekranie informacja o wyłączeniu i ekran zrobi się czarny – dalej trzymaj! Puść dopiero gdy na ekranie pojawi się logo!",
+  siodemka: "Trzymaj jednocześnie przycisk boczny On/Off i przycisk ciszej. Trzymaj około 30 sekund, aż zobaczysz logo Apple. W tym czasie pojawi się na ekranie informacja o wyłączeniu i ekran zrobi się czarny – dalej trzymaj! Puść dopiero gdy na ekranie pojawi się logo!",
+  starsze: "Trzymaj jednocześnie przycisk Początek HOME (pod ekranem) i przycisk boczny On/Off. Trzymaj około 30 sekund, aż zobaczysz logo Apple. W tym czasie pojawi się na ekranie informacja o wyłączeniu i ekran zrobi się czarny – dalej trzymaj! Puść dopiero gdy na ekranie pojawi się logo!"
 };
 
 const PORADY = {
@@ -43,7 +43,7 @@ const PORADY = {
     kroki: [
       "Wejdź w Ustawienia, Bateria, Kondycja baterii (w części wersji iOS: Kondycja i ładowanie).",
       "Odczytaj maksymalną pojemność i sprawdź, czy nie ma tam komunikatu o serwisie.",
-      "W ekranie Bateria zobacz, które aplikacje zużywają najwięcej energii.",
+      "W zakładce Bateria zobacz, które aplikacje zużywają najwięcej energii.",
       "Zaktualizuj iOS i aplikacje, włącz na dzień Tryb niskiego zużycia energii i porównaj czas pracy."
     ],
     wyniki: [
@@ -135,7 +135,7 @@ const PORADY = {
     ],
     nieRob: [
       "Niczego nie wkładaj w otwory.",
-      "Nie przedmuchuj sprężonym powietrzem.",
+      "Nie przedmuchuj kompresorem. Zbyt duży strumień powietrza uszkodzi siatki ochronne.",
       "Nie przywracaj ustawień fabrycznych bez kopii zapasowej."
     ],
     zadzwon: "Po czyszczeniu i restarcie problem nadal wychodzi w Dyktafonie lub w rozmowie."

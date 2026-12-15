@@ -81,6 +81,7 @@ button { cursor: pointer; }
    Położenie części wylicza się z --e (0 = złożony, 1 = rozłożony), które
    ustawia phone.js zależnie od przewinięcia strony. */
 .hero-scroll { position: relative; }
+.stage-track { display: contents; }
 .stage { position: absolute; left: max(44%, 540px); right: 24px; top: 28px; bottom: 108px; container-type: size; }
 .rig { --e: 1; position: absolute; left: 50%; top: 50%; aspect-ratio: 1730 / 1300; width: min(100cqw, 100cqh * 1730 / 1300); transform: translate(-50%, -50%); }
 .part {
@@ -386,7 +387,14 @@ textarea { resize: vertical; }
   /* Na telefonie animacja ma być widoczna od razu: nagłówek, telefon, części, potem opis. */
   .hero-copy { display: contents; }
   .hero-copy h1 { order: 1; padding: 1.25rem var(--gap) 0; font-size: clamp(1.75rem, 7.4vw, 2.6rem); }
-  .stage { order: 2; position: relative; inset: auto; width: auto; margin: 0.75rem 12px 0; aspect-ratio: 1200 / 1890; container-type: normal; }
+  /* Telefon zostaje na ekranie, dopóki nie rozłoży się do końca (potem strona jedzie dalej). */
+  .stage-track { display: block; order: 2; position: relative; margin-top: 0.75rem; }
+  .stage-track::after { content: ""; display: block; height: 75svh; }
+  .stage {
+    position: sticky; inset: auto; top: calc(var(--header-h, 66px) + 8px);
+    width: min(calc(100% - 24px), calc((100svh - var(--header-h, 66px) - 76px - 24px) / 1.575));
+    margin: 0 auto; aspect-ratio: 1200 / 1890; container-type: normal;
+  }
   .rig { left: 0; top: 0; width: 100%; aspect-ratio: 1200 / 1890; transform: none; }
   .part {
     left: calc((50 - var(--mw) / 2 + (var(--mx) - 50 + var(--mw) / 2) * var(--pe)) * 1%);
@@ -550,4 +558,7 @@ body { isolation: isolate; }
   .hero-scroll { height: auto !important; }
   .hero-scroll .hero { position: relative !important; }
   .scroll-hint { display: none; }
+  .stage-track::after { display: none; }
+  .stage { position: relative !important; }
 }
+a.add, a.option-add { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }

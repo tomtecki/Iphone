@@ -59,6 +59,7 @@
       title: "Gniazdo ładowania i mikrofon",
       intro: "Czyścimy i diagnozujemy złącze, sprawdzamy kabel, taśmę ładowania oraz objawy związane z wolnym lub przerywanym ładowaniem.",
       keys: ["gniazdoLadowania"],
+      extra: [{ name: "Regeneracja gniazda ładowania", text: "Gdy złącze jest zużyte, ale nie zniszczone, często wystarczy regeneracja zamiast wymiany." }],
       tip: "Jeśli telefon ładuje po dociśnięciu kabla, często wystarczy regeneracja za około połowę ceny wymiany."
     },
     {
@@ -68,6 +69,7 @@
       title: "Głośniki",
       intro: "Cicho, trzeszczy albo cisza w słuchawce. Pomożemy Wam znów się usłyszeć.",
       keys: ["regeneracjaGlosnikow", "glosnikGorny", "glosnikDolny"],
+      extra: [{ name: "Regeneracja głośnika górnego", text: "Gdy rozmówca słabo Cię słyszy lub w słuchawce trzeszczy, zwykle wystarczy regeneracja i nowa siatka." }],
       tip: "Gdy głośnik gra cicho, brzęczy lub trzeszczy, zwykle wystarczy regeneracja i nowa siatka."
     },
     {
@@ -96,8 +98,8 @@
     kameraTylna: "Aparat tylny",
     kameraPrzednia: "Aparat przedni (selfie)",
     gniazdoLadowania: "Gniazdo ładowania / mikrofon",
-    glosnikGorny: "Głośnik górny (do ucha)",
-    glosnikDolny: "Głośnik dolny (głośnomówiący)",
+    glosnikGorny: "Głośnik górny (przy uchu)",
+    glosnikDolny: "Głośnik dolny (głośnomówiący/muzyka)",
     regeneracjaGlosnikow: "Regeneracja głośnika"
   };
 
@@ -122,7 +124,7 @@
       case "wyswietlaczOled":
         return "Kolory jak w oryginale, wygląd bardzo zbliżony." + messageInSettings;
       case "wyswietlaczOryginalny":
-        return "Część nowa lub używana, termin potwierdzimy przy wycenie. Używana pokaże się w historii serwisu jako „Użyte”.";
+        return "Część nowa lub używana, termin potwierdzimy przy wycenie. Używana pokaże się w historii serwisu jako „USED”.";
       case "szybaWyswietlacza":
         return "Tylko gdy ekran jest oryginalny, bez pasów i plam, a dotyk działa wszędzie.";
       case "bateriaZamiennik":
@@ -317,6 +319,18 @@
       </li>`;
   }
 
+  // Usługi bez ceny w cenniku: cenę podajemy po diagnozie.
+  const extraRows = (part) =>
+    (part.extra || [])
+      .map(
+        (e) => `
+      <li class="price-row">
+        <div class="price-row-main"><strong>${e.name}</strong><p>${e.text}</p><span class="time">cena po darmowej diagnozie</span></div>
+        <div class="price-row-side"><a class="add" href="tel:+${PHONE}" data-track="phone_regeneration">Zadzwoń</a></div>
+      </li>`
+      )
+      .join("");
+
   function priceList(item, part) {
     if (part.id === "board") {
       return `
@@ -327,7 +341,7 @@
           <a class="btn btn-primary" href="tel:+${PHONE}" data-track="phone_part_board">Zadzwoń: 570 222 345</a>
         </div>`;
     }
-    const rows = part.keys.map((key) => priceRow(item, key)).join("");
+    const rows = part.keys.map((key) => priceRow(item, key)).join("") + extraRows(part);
     if (!rows) return `<p class="quote-only">Dla tego modelu wycenimy naprawę telefonicznie: <a href="tel:+${PHONE}">570 222 345</a>.</p>`;
     return `${part.tip ? `<p class="advice">${part.tip}</p>` : ""}<ul class="price-rows">${rows}</ul>`;
   }
@@ -360,8 +374,8 @@
       ${switcher}
       <ol class="check-steps">${steps}</ol>
       <details class="reset"${key === "screen" ? " open" : ""}>
-        <summary>Jak zrobić twardy restart (${escapeHtml(reset.label)})</summary>
-        <p>${reset.text} Dane zostają na telefonie.</p>
+        <summary>Jak zrobić twardy reset (${escapeHtml(reset.label)})</summary>
+        <p>${reset.text} Nie musisz się martwić o dane i zawartość. Wszystko zostaje na telefonie!</p>
       </details>
       <h5>Co oznacza wynik</h5>
       <dl class="outcomes">${porada.wyniki.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
@@ -507,7 +521,12 @@
           <a class="btn btn-primary" href="tel:+${PHONE}" data-track="phone_part_board">Zadzwoń: 570 222 345</a>
         </div>`;
     } else {
-      const cards = part.keys.map((key) => optionCard(part, item, key)).join("");
+      const cards = part.keys.map((key) => optionCard(part, item, key)).join("") +
+        (part.extra || [])
+          .map(
+            (e) => `<li class="option"><div class="option-head"><h4>${e.name}</h4></div><p class="option-price"><small>cena</small> po diagnozie</p><p class="option-note">${e.text}</p><a class="option-add" href="tel:+${PHONE}" data-track="phone_regeneration">Zadzwoń</a></li>`
+          )
+          .join("");
       options = cards
         ? `${!item ? '<p class="pick-first">Ceny zależą od modelu. <button type="button" data-model-change>Wybierz swój</button>, żeby zobaczyć dokładne kwoty.</p>' : ""}
            ${part.exclusive && item ? '<p class="pick-one">Porównaj i wybierz jeden wariant.</p>' : ""}

@@ -109,11 +109,22 @@
     return Math.max(1, wrapper.offsetHeight - hero.offsetHeight);
   }
 
+  const track = document.querySelector("[data-stage-track]");
+  function mobileDistance() {
+    return Math.max(1, track.offsetHeight - track.firstElementChild.offsetHeight);
+  }
+
   function scrollProgress() {
     if (desktop.matches && wrapper) {
       const header = document.querySelector(".header");
       const top = wrapper.getBoundingClientRect().top - (header ? header.offsetHeight : 0);
       return Math.min(1, Math.max(0, -top / pinDistance()));
+    }
+    // Telefon: pasek ze sceną przykleja się pod nagłówkiem, a rozkładanie trwa, dopóki jest przyklejony.
+    if (track) {
+      const header = document.querySelector(".header");
+      const top = track.getBoundingClientRect().top - ((header ? header.offsetHeight : 0) + 8);
+      return Math.min(1, Math.max(0, -top / mobileDistance()));
     }
     return Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * MOBILE_VH)));
   }
@@ -193,7 +204,10 @@
     const opening = shown < 0.5;
     const header = document.querySelector(".header");
     const offset = wrapper ? wrapper.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) : 0;
-    const full = desktop.matches ? offset + pinDistance() * 0.9 : window.innerHeight * MOBILE_VH;
+    let full;
+    if (desktop.matches) full = offset + pinDistance() * 0.9;
+    else if (track) full = track.getBoundingClientRect().top + window.scrollY - ((header ? header.offsetHeight : 0) + 8) + mobileDistance() * 0.9;
+    else full = window.innerHeight * MOBILE_VH;
     window.scrollTo({ top: opening ? full : 0, behavior: "smooth" });
   });
 

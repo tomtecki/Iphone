@@ -23,8 +23,7 @@
         element.textContent = "po darmowej diagnozie";
         return;
       }
-      const amounts = CENNIK.flatMap((model) => keys.map((key) => parseInt(model[key], 10))).filter(Number.isFinite);
-      element.textContent = `od ${Math.min(...amounts)} zł`;
+      element.innerHTML = 'zależy od modelu i wyboru. Szczegóły w zakładce <a href="index.html#cennik">cennik</a>';
     });
   }
 
