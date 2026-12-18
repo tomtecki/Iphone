@@ -434,7 +434,7 @@
     panelBody.parentElement.scrollTop = 0;
     renderDock();
     document.dispatchEvent(new CustomEvent("mi:active", { detail: { id } }));
-    track("part_opened", { part: id, source });
+    track("part_opened", { part: id, source, model: state.model || "unknown" });
     $("[data-panel-close]").focus({ preventScroll: true });
   }
 
@@ -660,7 +660,7 @@
       state.group = tile.dataset.tile;
       renderPriceSection();
       $(`[data-tile="${state.group}"]`).focus({ preventScroll: true });
-      track("price_part_selected", { part: state.group });
+      track("price_part_selected", { part: state.group, model: state.model || "unknown" });
       return;
     }
     const goto = event.target.closest("[data-goto]");
@@ -694,7 +694,7 @@
           if (sameService || (part.exclusive && part.keys.includes(other))) state.basket.delete(other);
         });
         state.basket.add(key);
-        track("repair_added", { service: key, model: state.model });
+        track("repair_added", { service: key, model: state.model || "unknown" });
       }
       renderPanel();
       renderPriceSection();
@@ -779,7 +779,7 @@
 
   document.addEventListener("click", (event) => {
     const target = event.target.closest("[data-track]");
-    if (target) track(target.dataset.track);
+    if (target) {\n      track(target.dataset.track, {\n        model: state.model || "unknown",\n        label: target.textContent.trim(),\n        href: target.getAttribute("href") || ""\n      });\n    }
   });
 
   window.MI = { fromPrice, parts: PARTS.map(({ id, name }) => ({ id, name })) };
