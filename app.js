@@ -779,7 +779,13 @@
 
   document.addEventListener("click", (event) => {
     const target = event.target.closest("[data-track]");
-    if (target) {\n      track(target.dataset.track, {\n        model: state.model || "unknown",\n        label: target.textContent.trim(),\n        href: target.getAttribute("href") || ""\n      });\n    }
+    if (target) {
+      track(target.dataset.track, {
+        model: state.model || "unknown",
+        label: target.textContent.trim(),
+        href: target.getAttribute("href") || ""
+      });
+    }
   });
 
   window.MI = { fromPrice, parts: PARTS.map(({ id, name }) => ({ id, name })) };
